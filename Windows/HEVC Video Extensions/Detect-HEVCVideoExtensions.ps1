@@ -56,7 +56,7 @@ try {
 
     # Return a non-zero exit code if no installed retail package was found.
     if ($Packages.Count -eq 0) {
-        Write-Output 'NOT DETECTED: Paid retail HEVC Video Extensions is not installed.'
+        Write-Output 'NOT DETECTED: Paid retail variant of HEVC Video Extensions is not installed.'
         exit 1
     }
 
