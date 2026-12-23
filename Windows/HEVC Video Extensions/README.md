@@ -11,7 +11,7 @@ The script checks whether the configured minimum version or a newer version is i
 | Retail | HEVC Video Extensions | `9NMZLZ57R3T7` | [Microsoft Store](https://www.microsoft.com/store/productId/9NMZLZ57R3T7) |
 | OEM | HEVC Video Extensions from Device Manufacturer | `9N4WGH0Z6VHQ` | [Microsoft Store](https://www.microsoft.com/store/productId/9N4WGH0Z6VHQ) |
 
-Organizations with an applicable HEVC volume license may also download the paid version from the [Microsoft 365 admin center](https://admin.microsoft.com/) under **Billing > Your products > Volume licensing > View downloads and keys**. Availability depends on the licensing agreement and assigned permissions.
+Organizations with an applicable HEVC volume license may also download the retail variant from the [Microsoft 365 admin center](https://admin.microsoft.com/) under **Billing > Your products > Volume licensing > View downloads and keys**. Availability depends on the licensing agreement and assigned permissions.
 
 According to the [Microsoft 365 Modern Work Plan Comparison – Enterprise](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/education/Modern-Work-Plan-Comparison-Enterprise.pdf) (December 2026, Add-on subscriptions, page 13), HEVC is available as an add-on for Microsoft 365 E3, E5, E7, F1 and F3, and Windows 11 Enterprise E3 and E5. It is not automatically included in these plans.
 
