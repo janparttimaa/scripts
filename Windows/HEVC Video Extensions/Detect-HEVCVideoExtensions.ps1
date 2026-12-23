@@ -56,21 +56,21 @@ try {
 
     # Return a non-zero exit code if no installed retail package was found.
     if ($Packages.Count -eq 0) {
-        Write-Output 'Not detected: Paid retail HEVC Video Extensions is not installed.'
+        Write-Output 'NOT DETECTED: Paid retail HEVC Video Extensions is not installed.'
         exit 1
     }
 
     # Write detection details to STDOUT. Intune requires output and exit code 0
     # to mark a Win32 application as detected.
     foreach ($Package in $Packages) {
-        Write-Output "Detected: $($Package.Name)."
-        Write-Output "Version:  $($Package.Version)."
+        Write-Output "DETECTED: $($Package.Name)."
+        Write-Output "VERSION:  $($Package.Version)."
     }
 
     exit 0
 }
 catch {
     # Report query failures for troubleshooting and mark the app as not detected.
-    Write-Output "Not detected: $($_.Exception.Message)."
+    Write-Output "NOT DETECTED: $($_.Exception.Message)."
     exit 1
 }
