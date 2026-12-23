@@ -4,6 +4,13 @@
 
 The script checks whether the configured minimum version or a newer version is installed for at least one user on the device. It does not install, update, or remove any packages.
 
+## HEVC Video Extensions variants
+
+| Variant | Name | Microsoft Store Product ID | URL |
+| --- | --- | --- | --- |
+| Retail | HEVC Video Extensions | `9NMZLZ57R3T7` | [Microsoft Store](https://www.microsoft.com/store/productId/9NMZLZ57R3T7) |
+| OEM | HEVC Video Extensions from Device Manufacturer | `9N4WGH0Z6VHQ` | [Microsoft Store](https://www.microsoft.com/store/productId/9N4WGH0Z6VHQ) |
+
 ## Detection criteria
 
 The application is detected when all of the following conditions are met:
