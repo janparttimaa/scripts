@@ -63,14 +63,14 @@ try {
     # Write detection details to STDOUT. Intune requires output and exit code 0
     # to mark a Win32 application as detected.
     foreach ($Package in $Packages) {
-        Write-Output "DETECTED: $($Package.Name)."
-        Write-Output "VERSION:  $($Package.Version)."
+        Write-Output "DETECTED: $($Package.Name)"
+        Write-Output "VERSION:  $($Package.Version)"
     }
 
     exit 0
 }
 catch {
     # Report query failures for troubleshooting and mark the app as not detected.
-    Write-Output "NOT DETECTED: $($_.Exception.Message)."
+    Write-Output "NOT DETECTED: $($_.Exception.Message)"
     exit 1
 }
