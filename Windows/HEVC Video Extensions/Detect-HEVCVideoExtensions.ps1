@@ -1,16 +1,17 @@
 ﻿<#
 .SYNOPSIS
-    Detection script: Checks if the paid retail version of HEVC Video Extensions is installed.
+    Detection script: Checks if the minimum required version of the paid retail HEVC Video Extensions is installed.
 
 .DESCRIPTION
-    Exits 0 if detected, otherwise exits 1.
+    Exits 0 if the minimum required version or a newer version is detected, otherwise exits 1.
 
     This script is intended as a detection method when deploying the paid retail
     version of HEVC Video Extensions as a Win32 application through Intune.
 
-    Detects the retail package when installed for at least one user on the device.
+    Detects the retail package when the minimum required version or a newer version
+    is installed for at least one user on the device.
     The OEM version (Name: HEVC Video Extensions from Device Manufacturer - Microsoft Store Product ID: 9N4WGH0Z6VHQ - URL: https://www.microsoft.com/store/productId/9N4WGH0Z6VHQ) is excluded.
-    All retail package versions are accepted. Purchase or license status is not checked.
+    Purchase or license status is not checked.
 
 .VERSION
     20261223
@@ -49,6 +50,9 @@ $ErrorActionPreference = 'Stop'
 $PackageName = 'Microsoft.HEVCVideoExtensions'
 $PackageFamilyName = 'Microsoft.HEVCVideoExtensions_8wekyb3d8bbwe'
 
+# Minimum required version; newer versions also satisfy detection.
+$MinimumVersion = [version]'2.4.1.0'
+
 try {
     # Query all user profiles and match the exact retail package identity.
     # Exclude packages that are only staged, and keep the result as an array.
@@ -60,11 +64,21 @@ try {
         exit 1
     }
 
+    # Compare versions as version objects rather than strings.
+    $CompliantPackages = @($Packages | Where-Object { ([version]$_.Version -ge $MinimumVersion) })
+
+    # Return a non-zero exit code if no installed version meets the minimum requirement.
+    if ($CompliantPackages.Count -eq 0) {
+        Write-Output "NOT DETECTED: Installed retail version(s) $($Packages.Version -join ', ') do not meet the minimum required version $MinimumVersion."
+        exit 1
+    }
+
     # Write detection details to STDOUT. Intune requires output and exit code 0
     # to mark a Win32 application as detected.
-    foreach ($Package in $Packages) {
+    foreach ($Package in $CompliantPackages) {
         Write-Output "DETECTED: $($Package.Name)"
         Write-Output "VERSION:  $($Package.Version)"
+        Write-Output "MINIMUM REQUIRED VERSION: $MinimumVersion"
     }
 
     exit 0
