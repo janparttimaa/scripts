@@ -24,7 +24,8 @@ $MinimumVersion = [version]'2.4.1.0'
 
 The version comparison uses the PowerShell `[version]` type and the `-ge` operator, so both the specified version and newer versions satisfy detection.
 
-> **Note:** Version `2.4.1.0` is used here to illustrate detection behavior, not as a recommended production baseline. The supplied script defaults to `2.4.1.0` also as an example. Choose an appropriate, up-to-date minimum version for your deployment.
+> [!NOTE]
+> Version `2.4.1.0` is used here to illustrate detection behavior, not as a recommended production baseline. The supplied script defaults to `2.4.1.0` also as an example. Choose an appropriate, up-to-date minimum version for your deployment.
 
 ## Microsoft Intune detection method
 
